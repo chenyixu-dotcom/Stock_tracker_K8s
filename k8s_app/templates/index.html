@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Tracker</title>
+</head>
+
+<body>
+    <h1>Stock Tracker</h1>
+
+    <form method="GET" action="/">
+        <label>Stock:</label>
+        <select name="stock_choice">
+            <option value="^GSPC">S&P 500</option>
+            <option value="AAPL">Apple</option>
+            <option value="MSFT">Microsoft</option>
+            <option value="NVDA">NVIDIA</option>
+            <option value="AMZN">Amazon</option>
+            <option value="GOOGL">Google</option>
+            <option value="META">Meta</option>
+            <option value="TSLA">Tesla</option>
+            <option value="NFLX">Netflix</option>
+            <option value="JPM">JPMorgan</option>
+            <option value="WMT">Walmart</option>
+        </select>
+
+        <label>Timeframe:</label>
+        <select name="timeframe">
+            <option value="1d">1 Day</option>
+            <option value="5d">5 Days</option>
+            <option value="1mo">1 Month</option>
+            <option value="3mo">3 Months</option>
+            <option value="6mo">6 Months</option>
+            <option value="1y">1 Year</option>
+            <option value="5y">5 Years</option>
+            <option value="max">Max</option>
+        </select>
+
+        <label>Data:</label>
+        <select name="section">
+            <option value="Open">Open</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+            <option value="Close">Close</option>
+            <option value="Volume">Volume</option>
+        </select>
+
+        <button type="submit">Show Graph</button>
+    </form>
+
+    {% if graph_html %}
+        {{ graph_html | safe }}
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,6 @@
+Flask
+yfinance
+plotly
+numpy
+matplotlib
+pandas

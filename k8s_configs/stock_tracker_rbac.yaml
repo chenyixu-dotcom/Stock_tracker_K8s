@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: stock-workflow-sa
+  namespace: stock-tracker
+
+---
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: stock-workflow-role
+  namespace: stock-tracker
+
+rules:
+  - apiGroups:
+      - argoproj.io
+    resources:
+      - workflowtaskresults
+    verbs:
+      - create
+      - patch
+
+---
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: stock-workflow-binding
+  namespace: stock-tracker
+
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: stock-workflow-role
+
+subjects:
+  - kind: ServiceAccount
+    name: stock-workflow-sa
+    namespace: stock-tracker

@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+
+metadata:
+  generateName: stock-check-
+
+spec:
+  serviceAccountName: stock-workflow-sa
+  entrypoint: check-stock
+
+  templates:
+    - name: check-stock
+      retryStrategy:
+        limit: "3"
+
+      container:
+        image: python:3.12-slim
+        command: [sh, -c]
+        args:
+          - |
+            pip install yfinance &&
+            python - <<'PY'
+            import yfinance as yf
+            from datetime import datetime
+
+            data = yf.Ticker("^GSPC").history(period="1d")
+
+            if data.empty:
+                raise Exception("Stock fetch failed")
+
+            print("GOOD - stock data retrieved")
+            print("Time:", datetime.now())
+            PY
+  
